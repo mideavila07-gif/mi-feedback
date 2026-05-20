@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulário de Feedback — Micheli de Avila</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --cream:#FAF7F2;--warm:#F5EDE0;--gold:#B8946A;--gold-l:#D4B48C;
+  --gold-pale:#EDD9BC;--navy:#1E2B3E;--forest:#3D5A3E;
+  --text:#3A3228;--text-l:#8A7A6A;--div:#E0D4C0;
+}
+body{background:var(--cream);font-family:'Jost',sans-serif;color:var(--text);padding:40px 20px;}
+.page{max-width:620px;margin:0 auto;}
+
+.header{background:var(--navy);padding:32px 36px;margin-bottom:0;position:relative;overflow:hidden;}
+.header::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold-pale),var(--gold),var(--gold-pale));}
+.header-tag{font-size:8px;font-weight:300;letter-spacing:3px;text-transform:uppercase;color:var(--gold-l);margin-bottom:8px;}
+.header-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:white;margin-bottom:6px;}
+.header-sub{font-size:11px;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.7;}
+
+.welcome{background:var(--forest);padding:20px 36px;}
+.welcome p{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:rgba(255,255,255,0.85);line-height:1.8;}
+.welcome em{color:var(--gold-l);}
+
+.form-body{background:white;padding:32px 36px;border:1px solid var(--div);border-top:none;}
+
+.q-block{margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--div);}
+.q-block:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.q-num{font-size:8px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--navy);margin-bottom:4px;line-height:1.5;}
+.q-hint{font-size:10px;font-weight:300;color:var(--text-l);margin-bottom:14px;font-style:italic;}
+
+/* Stars */
+.stars{display:flex;gap:8px;margin-bottom:8px;}
+.star{width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform 0.15s;}
+.star:hover{transform:scale(1.2);}
+.star-label{font-size:10px;font-weight:300;color:var(--text-l);display:flex;justify-content:space-between;max-width:200px;}
+
+/* Textarea */
+textarea{width:100%;border:1px solid var(--div);padding:12px 14px;font-family:'Jost',sans-serif;font-size:13px;font-weight:300;color:var(--text);resize:vertical;min-height:80px;background:var(--warm);outline:none;line-height:1.7;}
+textarea:focus{border-color:var(--gold);}
+textarea::placeholder{color:var(--text-l);font-style:italic;}
+
+/* Radio/Checkbox */
+.options{display:flex;flex-direction:column;gap:8px;}
+.opt{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.opt input{accent-color:var(--gold);width:15px;height:15px;cursor:pointer;}
+.opt-label{font-size:13px;font-weight:300;color:var(--text);}
+
+.footer-strip{background:var(--warm);padding:20px 36px;border:1px solid var(--div);border-top:none;text-align:center;}
+.footer-strip p{font-family:'Cormorant Garamond',serif;font-size:13px;font-style:italic;color:var(--text-l);line-height:1.7;}
+.footer-sig{font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic;color:var(--gold);margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-tag">Micheli de Avila · Coaching & Mentoring</div>
+    <div class="header-title">O teu feedback importa muito para mim</div>
+    <div class="header-sub">Leva cerca de 3 a 4 minutos. Promessa.</div>
+  </div>
+
+  <div class="welcome">
+    <p>Olá! 🌿 Obrigada por estar aqui e por teres reservado alguns minutinhos para isto.<br>
+    Este formulário é uma conversa — <em>não há respostas certas ou erradas.</em> Só as tuas, como as sentires.</p>
+  </div>
+
+  <form id="feedbackForm" class="form-body">
+
+    <!-- Q1 -->
+    <div class="q-block">
+      <div class="q-num">01</div>
+      <div class="q-text">De forma geral, como foi para você?</div>
+      <div class="q-hint">1 — Poderia ter sido melhor · 5 — Foi exatamente o que eu precisava</div>
+      <div class="stars">
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-block">
+      <div class="q-num">02</div>
+      <div class="q-text">O que mudou para você desde que começamos?</div>
+      <div class="q-hint">Pode ser algo grande ou algo pequeno — tudo conta.</div>
+      <textarea name="q2_mudou" placeholder="As tuas palavras, como as sentires..."></textarea>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-block">
+      <div class="q-num">03</div>
+      <div class="q-text">O que você leva desta jornada?</div>
+      <div class="q-hint">Uma palavra, uma frase, um insight — o que vier.</div>
+      <textarea placeholder="As tuas palavras, como as sentires..."></textarea>
+    </div>
+
+    <!-- Q4 - KEEPSAKE -->
+    <div class="q-block">
+      <div class="q-num">04</div>
+      <div class="q-text">Como foi receber o mimo de lembrança da tua jornada?</div>
+      <div class="q-hint">1 — Não me tocou muito · 5 — Foi muito significativo para mim</div>
+      <div class="stars">
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+        <span class="star">⭐</span>
+      </div>
+      <div style="margin-top:12px;">
+        <textarea name="q4_mimo_texto" placeholder="Podes partilhar um pouquinho sobre o que sentiste ao abri-la? (opcional)"></textarea>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-block">
+      <div class="q-num">05</div>
+      <div class="q-text">O que mais gostaste na forma como trabalhamos juntas?</div>
+      <textarea name="q5_gostou" placeholder="As tuas palavras, como as sentires..."></textarea>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-block">
+      <div class="q-num">06</div>
+      <div class="q-text">Tem algo que eu poderia fazer diferente ou melhor?</div>
+      <div class="q-hint">Seja honesta — é o feedback que mais me ajuda a crescer.</div>
+      <textarea name="q6_melhorar" placeholder="As tuas palavras, como as sentires..."></textarea>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-block">
+      <div class="q-num">07</div>
+      <div class="q-text">Considerarias continuar este trabalho de forma paga?</div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q7"> <span class="opt-label">Sim, com certeza</span></label>
+        <label class="opt"><input type="radio" name="q7"> <span class="opt-label">Talvez — gostaria de saber mais</span></label>
+        <label class="opt"><input type="radio" name="q7"> <span class="opt-label">Agora não, mas futuramente quem sabe</span></label>
+        <label class="opt"><input type="radio" name="q7"> <span class="opt-label">Não por enquanto — e tudo bem!</span></label>
+      </div>
+    </div>
+
+    <!-- Q8 - VALOR -->
+    <div class="q-block">
+      <div class="q-num">08</div>
+      <div class="q-text">Se continuasses o trabalho comigo, o que sentiste que seria um investimento justo por sessão? <span style="font-size:12px;color:var(--text-l);font-style:italic;">(opcional)</span></div>
+      <div class="options">
+        <label class="opt"><input type="radio" name="q9"> <span class="opt-label">Até €80</span></label>
+        <label class="opt"><input type="radio" name="q9"> <span class="opt-label">€80 a €120</span></label>
+        <label class="opt"><input type="radio" name="q9"> <span class="opt-label">€120 a €160</span></label>
+        <label class="opt"><input type="radio" name="q9"> <span class="opt-label">Mais de €160</span></label>
+        <label class="opt"><input type="radio" name="q9"> <span class="opt-label">Prefiro não responder</span></label>
+      </div>
+    </div><!-- Q9 - DEPOIMENTO -->
+    <div class="q-block">
+      <div class="q-num">09</div>
+      <div class="q-text">Gostarias de deixar um depoimento? <span style="font-size:12px;color:var(--text-l);font-style:italic;">(opcional)</span></div>
+      <div class="q-hint">Se a nossa jornada teve valor para você, adoraria guardar as tuas palavras. Podem aparecer no meu website — sempre com a tua permissão.</div>
+      <textarea name="q9_depoimento" placeholder="As tuas palavras, como as sentires..."></textarea>
+      <div style="margin-top:10px;">
+        <div class="options">
+          <label class="opt"><input type="radio" name="q8name"> <span class="opt-label">Podem usar o meu nome completo</span></label>
+          <label class="opt"><input type="radio" name="q8name"> <span class="opt-label">Só o primeiro nome</span></label>
+          <label class="opt"><input type="radio" name="q8name"> <span class="opt-label">Prefiro anónimo</span></label>
+        </div>
+      </div>
+    </div>
+
+    
+
+    <!-- CLOSING — continuidade -->
+    <div style="background:var(--forest);padding:28px 30px;margin-top:8px;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:-10px;left:14px;font-family:'Cormorant Garamond',serif;font-size:80px;color:rgba(255,255,255,0.06);line-height:1;">🌿</div>
+      <div style="position:relative;z-index:1;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;font-weight:400;color:white;line-height:1.6;margin-bottom:14px;">
+          Foi um privilégio caminhar contigo nesta jornada. 🌿
+        </div>
+        <div style="font-size:12px;font-weight:300;color:rgba(255,255,255,0.75);line-height:1.85;margin-bottom:16px;">
+          O que construímos juntas não termina aqui — termina quando <em style="color:rgba(255,255,255,0.9);">tu</em> decides.<br>
+          Se sentires que queres continuar a crescer, a aprofundar ou simplesmente a ter um espaço só teu —<br>
+          <strong style="font-weight:400;color:white;">estarei aqui.</strong>
+        </div>
+        <div style="border-top:1px solid rgba(255,255,255,0.15);padding-top:14px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+          <div style="font-size:11px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.9;">
+            👉 <span style="color:white;">Marca uma conversa gratuita</span><br>
+            <span style="font-size:10px;opacity:0.7;">calendly.com/mideavila07/new-meeting</span>
+          </div>
+          <div style="font-size:11px;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.9;">
+            💬 <span style="color:white;">Envia-me uma mensagem</span><br>
+            <span style="font-size:10px;opacity:0.7;">mideavila07@gmail.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div style="padding:20px 28px 4px;text-align:center;">
+      <button type="submit" id="submitBtn" style="
+        background:var(--forest);color:white;border:none;
+        padding:14px 48px;font-family:'Jost',sans-serif;
+        font-size:13px;font-weight:400;letter-spacing:1.5px;
+        text-transform:uppercase;cursor:pointer;
+        transition:all 0.3s ease;
+      ">Enviar o meu feedback 🌿</button>
+      <div id="successMsg" style="display:none;margin-top:20px;
+        font-family:'Cormorant Garamond',serif;font-size:18px;
+        font-style:italic;color:var(--forest);line-height:1.6;">
+        Obrigada, [nome]. 🌿<br>
+        <span style="font-size:14px;color:var(--text-l);font-style:normal;font-weight:300;">
+        Cada palavra tua é um presente. Foi um privilégio.
+        </span>
+      </div>
+      <div id="errorMsg" style="display:none;margin-top:16px;
+        font-size:12px;color:#C0392B;">
+        Algo correu mal. Tenta novamente ou envia directamente para mideavila07@gmail.com 🌿
+      </div>
+    </div>
+
+  </form>
+
+  <div class="footer-strip">
+    <p>Obrigada de verdade. 🌿<br>
+    Cada palavra que partilhaste aqui é um presente — para mim e para o meu crescimento como coach.</p>
+    <div class="footer-sig">Mi</div>
+  </div>
+
+</div>
+
+<script>
+// ── CONFIG ── Replace SCRIPT_URL with your deployed Google Apps Script URL
+// Star rating interaction
+document.querySelectorAll('.star-rating').forEach(function(rating) {
+  const stars = rating.querySelectorAll('.star');
+  let selected = 0;
+  stars.forEach(function(star, index) {
+    star.style.cursor = 'pointer';
+    star.addEventListener('click', function() {
+      selected = index + 1;
+      rating.setAttribute('data-value', selected);
+      stars.forEach(function(s, i) {
+        s.style.opacity = i < selected ? '1' : '0.3';
+      });
+    });
+    star.addEventListener('mouseover', function() {
+      stars.forEach(function(s, i) {
+        s.style.opacity = i <= index ? '1' : '0.3';
+      });
+    });
+    star.addEventListener('mouseout', function() {
+      stars.forEach(function(s, i) {
+        s.style.opacity = i < selected ? '1' : '0.3';
+      });
+    });
+  });
+});
+
+// Form submission
+document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const btn = document.getElementById('submitBtn');
+  btn.textContent = 'A enviar... 🌿';
+  btn.disabled = true;
+
+  // Collect all field values
+  const data = {
+    timestamp: new Date().toLocaleString('pt-PT'),
+    q1_estrelas: document.querySelector('.star-rating[data-name="q1_estrelas"]')?.getAttribute('data-value') || '',
+    q1_geral: document.querySelector('[name="q1_geral"]')?.value || '',
+    q2_mudou: document.querySelector('[name="q2_mudou"]')?.value || '',
+    q3_leva: document.querySelector('[name="q3_leva"]')?.value || '',
+    q4_mimo_estrelas: document.querySelector('.star-rating[data-name="q4_mimo_estrelas"]')?.getAttribute('data-value') || '',
+    q4_mimo_texto: document.querySelector('[name="q4_mimo_texto"]')?.value || '',
+    q5_gostou: document.querySelector('[name="q5_gostou"]')?.value || '',
+    q6_melhorar: document.querySelector('[name="q6_melhorar"]')?.value || '',
+    q7_continuar: document.querySelector('[name="q7"]:checked')?.parentElement.querySelector('.opt-label')?.textContent || '',
+    q8_valor: document.querySelector('[name="q8"]:checked')?.parentElement.querySelector('.opt-label')?.textContent || '',
+    q9_depoimento: document.querySelector('[name="q9_depoimento"]')?.value || '',
+    q9_nome_perm: document.querySelector('[name="q8name"]:checked')?.parentElement.querySelector('.opt-label')?.textContent || '',
+  };
+
+  // Send to Google Apps Script
+  fetch('https://formspree.io/f/xbdbdnzq', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  })
+  .then(function() {
+    document.getElementById('submitBtn').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+    // Scroll to success message
+    document.getElementById('successMsg').scrollIntoView({ behavior: 'smooth' });
+  })
+  .catch(function() {
+    document.getElementById('errorMsg').style.display = 'block';
+    btn.textContent = 'Enviar o meu feedback 🌿';
+    btn.disabled = false;
+  });
+});
+</script>
+</body>
+</html>
